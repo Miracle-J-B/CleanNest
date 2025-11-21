@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CleanNest - House Cleaning Products</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      color: #333;
+      background: #f9f9f9;
+      line-height: 1.6;
+    }
+
+    /* Hero Section with Background Image */
+    .hero {
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80')
+        center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem;
+      background-attachment: fixed;
+      border-bottom: 4px solid #3dbb8c;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    }
+
+    .hero .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background: #3dbb8c;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero .btn:hover {
+      background: #2f9d73;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    .products .product-grid {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 250px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .product-card input[type="file"] {
+      display: none;
+    }
+
+    .upload-label {
+      display: inline-block;
+      background: #f0f0f0;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .upload-label:hover {
+      background: #e0e0e0;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      display: none;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      color: #999;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .delete-btn:hover {
+      color: #555;
+    }
+
+    .editable {
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+      height: 3rem;
+      resize: vertical;
+      border: none;
+      background: transparent;
+      margin-bottom: 0.5rem;
+      width: 100%;
+      overflow-y: auto;
+    }
+
+    .editable:focus {
+      outline: 2px solid #3dbb8c;
+    }
+
+    .editable-desc {
+      font-size: 1rem;
+      border: none;
+      background: transparent;
+      text-align: center;
+      flex: 1;
+      resize: none;
+      overflow-y: auto;
+    }
+
+    .editable-desc:focus {
+      outline: 2px solid #ccc;
+    }
+
+    .eco ul {
+      list-style: none;
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .eco ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus {
+      border-color: #3dbb8c;
+      box-shadow: 0 0 8px rgba(61,187,140,0.3);
+      outline: none;
+    }
+
+    .contact textarea {
+      resize: vertical;
+      min-height: 100px;
+      max-height: 300px;
+      width: 100%;
+    }
+
+    .rating {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating label {
+      font-size: 2rem;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .rating input:checked ~ label,
+    .rating label:hover,
+    .rating label:hover ~ label {
+      color: gold;
+    }
+
+    .contact button {
+      background: #3dbb8c;
+      color: #fff;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .contact button:hover {
+      background: #2f9d73;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .add-btn {
+      background: #3dbb8c;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 2rem;
+      font-size: 1rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .add-btn:hover {
+      background: #2f9d73;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>CleanNest</h1>
+    <p>Eco-Friendly House Cleaning Products for a Healthier Home</p>
+    <a href="#products" class="btn">Explore Products</a>
+  </header>
+
+  <section class="about">
+    <h2>Why Choose CleanNest?</h2>
+    <p>We blend plant-based ingredients with cutting-edge science to create powerful cleaning products that are safe for you, your family, and the planet.</p>
+  </section>
+
+  <section class="products" id="products">
+    <h2>Our Bestsellers</h2>
+    <div class="product-grid" id="productGrid">
+      <!-- Initial Product Card -->
+      <div class="product-card">
+        <button class="delete-btn" onclick="deleteCard(this)">&#10005;</button>
+        <label class="upload-label">
+          Upload Image
+          <input type="file" accept="image/*" onchange="previewImage(event, this)">
+        </label>
+        <img src="" alt="Preview">
+        <textarea class="editable">Multipurpose Cleaner</textarea>
+        <textarea class="editable-desc">Streak-free shine with lemon & eucalyptus oils.</textarea>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addProductCard()">Add Product</button>
+  </section>
+
+  <section class="eco">
+    <h2>Our Eco Promise</h2>
+    <ul>
+      <li>♻️ 100% Recyclable Packaging</li>
+      <li>🌿 Plant-Based, Non-Toxic Ingredients</li>
+      <li>🐰 Cruelty-Free & Vegan</li>
+      <li>🌎 Carbon-Conscious Shipping</li>
+    </ul>
+  </section>
+
+  <section class="contact">
+    <h2>Let's Get In Touch</h2>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+
+      <!-- Star Rating Section -->
+      <div class="rating">
+        <input type="radio" name="stars" id="star5" value="5"><label for="star5">&#9733;</label>
+        <input type="radio" name="stars" id="star4" value="4"><label for="star4">&#9733;</label>
+        <input type="radio" name="stars" id="star3" value="3"><label for="star3">&#9733;</label>
+        <input type="radio" name="stars" id="star2" value="2"><label for="star2">&#9733;</label>
+        <input type="radio" name="stars" id="star1" value="1"><label for="star1">&#9733;</label>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="responseMsg" style="text-align:center; color: green; margin-top: 1rem;"></p>
+  </section>
+
+  <footer>
+    <p>© 2025 CleanNest. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function previewImage(event, input) {
+      const reader = new FileReader();
+      const img = input.closest('.product-card').querySelector('img');
+      reader.onload = () => {
+        img.src = reader.result;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function addProductCard() {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <button class="delete-btn" onclick="deleteCard(this)">&#10005;</button>
+        <label class="upload-label">
+          Upload Image
+          <input type="file" accept="image/*" onchange="previewImage(event, this)">
+        </label>
+        <img src="" alt="Preview">
+        <textarea class="editable">New Product</textarea>
+        <textarea class="editable-desc">Product description...</textarea>
+      `;
+      document.getElementById("productGrid").appendChild(card);
+    }
+
+    function deleteCard(btn) {
+      btn.parentElement.remove();
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = e.target.name.value;
+      const email = e.target.email.value;
+      const message = e.target.message.value;
+      const rating = document.querySelector('input[name="stars"]:checked')?.value || "No rating";
+
+      const response = await fetch("http://127.0.0.1/project1_api/save_contact.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, message, rating }),
+      });
+
+      const data = await response.json();
+      document.getElementById("responseMsg").textContent = data.message;
+
+      if (data.status === "success") e.target.reset();
+    });
+  </script>
+</body>
+</html>
